@@ -1,0 +1,27 @@
+<!--<div style="display: block;" class="chart">-->
+<!--  <h3>Operations</h3>-->
+<!--  <div style="display: block;">-->
+<!--    <canvas baseChart width="800" height="400"-->
+<!--            [type]="'line'"-->
+<!--            [data]="lineChartData"-->
+<!--            [options]="lineChartOptions"-->
+<!--            [legend]="lineChartLegend"-->
+<!--    >-->
+<!--    </canvas>-->
+<!--  </div>-->
+<!--</div>-->
+
+
+<div class="card p-3">
+  <h3 class="mb-3">Account Operations</h3>
+  <div style="display: block;">
+    <canvas baseChart
+            [data]="lineChartData"
+            [options]="lineChartOptions"
+            [type]="'line'"
+            [plugins]="lineChartPlugins"
+            [legend]="lineChartLegend">
+    </canvas>
+  </div>
+</div>
+

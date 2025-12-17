@@ -1,0 +1,24 @@
+<div class="p-3">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Creation Date</th>
+        <th>Balance</th>
+        <th>Currency</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (acc of accounts; track  acc) {
+        <tr>
+          <td>{{acc.id}}</td>
+          <td>{{acc.createdAt}}</td>
+          <td>{{acc.balance}}</td>
+          <td>{{acc.currency}}</td>
+          <td>{{acc.status}}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

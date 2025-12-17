@@ -1,0 +1,93 @@
+<div class="p-3">
+
+  <div class="mb-3">
+    <label> Account ID</label>
+    <input class="form-control" type="text" [(ngModel)]="accountId">
+    <button (click)="getAccountStatement()" class="btn btn-outline-success"> Search</button>
+  </div>
+  @if (accountStatement){
+    <div class="row">
+      <div class="col-md-6">
+        <div class="m-3 p-3">
+          <ul class="list-group">
+            <li class="list-group-item">
+              Account ID : {{accountStatement.account.id}}
+            </li>
+            <li class="list-group-item">
+              Balance : {{accountStatement.account.balance}}
+            </li>
+            <li class="list-group-item">
+              Status : {{accountStatement.account.status}}
+            </li>
+            <li class="list-group-item">
+              Currency: {{accountStatement.account.currency}}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <app-account-chart
+          [accountId]="accountStatement.account.id">
+        </app-account-chart>
+
+      </div>
+    </div>
+
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-header">History</div>
+            <div class="card-body">
+              <table class="table">
+                <thead>
+                <tr>
+                  <th>ID</th><th>Date</th><th>Type</th><th>Amount</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- FIXED: Changed "track op" to "track op.id" -->
+                  @for (op of accountStatement.operations; track op.id){
+                    <tr>
+                      <td>{{op.id}}</td>
+                      <td>{{op.date}}</td>
+                      <td>{{op.type}}</td>
+                      <td>{{op.amount}}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-header">Operations</div>
+            <div class="card-body">
+              <label class="form-label">Type Operation:</label>
+              <div class="form-check">
+                <input value="DEBIT" [(ngModel)]="typeOperation" class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
+                <label class="form-check-label" for="flexRadioDefault1">
+                  DEBIT
+                </label>
+              </div>
+              <div class="form-check">
+                <input value="CREDIT" [(ngModel)]="typeOperation" class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault2" checked>
+                <label class="form-check-label" for="flexRadioDefault2">
+                  CREDIT
+                </label>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Amount</label>
+                <input type="text" class="form-control" [(ngModel)]="amount">
+              </div>
+              <button [disabled]="!typeOperation" (click)="addNewOperation()" class="btn btn-outline-primary">Submit Operation</button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+</div>
